@@ -1,0 +1,36 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 2vw, 1.75rem);
+	min-height: 100vh;
+	padding: 0 0 clamp(2rem, 4vw, 3.5rem);
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.85) 70%),
+		radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.05), transparent 40%),
+		radial-gradient(circle at 80% 10%, rgba(255, 0, 122, 0.12), transparent 38%),
+		#04060b;
+	color: #e5e7eb;
+	font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+:host > app-head-bar {
+	width: 100%;
+	margin: 0;
+}
+
+:host > app-search-bar,
+:host > router-outlet {
+	width: min(1280px, 100%);
+	margin: clamp(1rem, 2vw, 1.75rem) auto 0;
+}
+
+:host::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.04), transparent 30%),
+		radial-gradient(circle at 85% 60%, rgba(255, 89, 171, 0.08), transparent 32%);
+	filter: blur(16px);
+	opacity: 0.75;
+	z-index: -1;
+}

@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap");
+
+:host {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+	padding: 1.05rem clamp(1.4rem, 3vw, 2.4rem);
+	background: radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.07), transparent 32%),
+		radial-gradient(circle at 85% 10%, rgba(255, 89, 171, 0.12), transparent 32%),
+		linear-gradient(120deg, #0b1222, #0a101d 55%, #060912);
+	color: #f8fafc;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+	backdrop-filter: blur(12px);
+	font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+h1 {
+	margin: 0;
+	font-size: 1.4rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.55rem 0.95rem;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: linear-gradient(120deg, #ff5cab, #7c3aed);
+	color: #fff;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	box-shadow: 0 8px 22px rgba(124, 58, 237, 0.32);
+	transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+button:hover {
+	transform: translateY(-1px) scale(1.01);
+	box-shadow: 0 12px 34px rgba(124, 58, 237, 0.45);
+	filter: brightness(1.05);
+}
+
+button:active {
+	transform: translateY(0);
+	box-shadow: 0 6px 16px rgba(124, 58, 237, 0.32);
+}
+
+fa-icon {
+	font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+	:host {
+		padding: 0.9rem 1rem;
+		border-radius: 14px;
+	}
+
+	h1 {
+		font-size: 1.15rem;
+	}
+
+	button {
+		padding: 0.55rem 0.95rem;
+		font-size: 0.95rem;
+	}
+}

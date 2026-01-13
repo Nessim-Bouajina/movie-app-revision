@@ -1,0 +1,16 @@
+@if (movieservice.movielist) {
+    <div class="movie-list">
+        @for (movie of movieservice.movielist; track movie.id) {
+            <div class="movie-card" (click)="navigateto(movie.id)">
+                 <img class="movie-poster" [src]="`https://image.tmdb.org/t/p/w500/${movie.poster_path}`" [alt]="movie.title">
+                <button class="wishlist-btn" (click)="addToWishlist(movie, $event)">
+                    ❤
+                </button>
+                <div class="movie-details">
+                    <h3 class="movie-title">{{ movie.title }}</h3>
+                    <p class="movie-year">{{ movie.release_date}}</p>
+                </div>
+            </div>
+        }
+    </div>
+}

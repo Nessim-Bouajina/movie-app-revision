@@ -1,0 +1,38 @@
+@if (loading) {
+	<div class="loading">Chargement du film...</div>
+} @else if (error) {
+	<div class="error">{{ error }}</div>
+} @else if (movie) {
+	<div class="detail-shell">
+		<div class="backdrop" [style.background-image]="'url(https://image.tmdb.org/t/p/w780/' + movie.backdrop_path + ')'">
+		</div>
+
+		<div class="detail-grid">
+			<div class="poster-wrap">
+				<img class="poster" [src]="'https://image.tmdb.org/t/p/w500/' + movie.poster_path" [alt]="movie.title" />
+			</div>
+
+			<div class="meta">
+				<p class="pill">{{ movie.release_date }}</p>
+				<h1>{{ movie.title }}</h1>
+				<p class="overview">{{ movie.overview }}</p>
+
+				<div class="wishlist-actions">
+					@if (!inWishlist) {
+						<button class="wishlist-btn" (click)="addToWishlist()">❤ Ajouter au wishlist</button>
+					} @else {
+						<button class="wishlist-btn remove" (click)="removeFromWishlist()">✕ Retirer du wishlist</button>
+					}
+				</div>
+
+				<div class="facts">
+					<span>Note : {{ movie.vote_average }} / 10</span>
+					<span>Votes : {{ movie.vote_count }}</span>
+					<span>Popularité : {{ movie.popularity }}</span>
+					<span>Langue : {{ movie.original_language }}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
